@@ -1,0 +1,176 @@
+/* ============================================
+   Shop Management — Business Theme
+   A financial/accounting system should feel
+   trustworthy and precise, not like a generic
+   SaaS template. Palette: deep charcoal + emerald
+   (money/growth) + a single warm accent for alerts.
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Brand / primary — overridden live by Settings.jsx */
+  --primary-color: #0f766e;      /* deep emerald/teal */
+  --primary-hover: #0d5f58;
+  --primary-soft: #ccfbf1;
+
+  /* Neutrals */
+  --bg-main: #f4f5f7;
+  --bg-secondary: #f4f5f7;
+  --bg-card: #ffffff;
+  --bg-sidebar: #111827;
+  --border-color: #e5e7eb;
+  --text-main: #111827;
+  --text-secondary: #6b7280;
+  --text-inverse: #f9fafb;
+  --page-gradient: radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--primary-color) 35%, #ff7a45) 0%, transparent 45%),
+                   radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--primary-color) 55%, #7c3aed) 0%, transparent 55%),
+                   linear-gradient(135deg, #ff7a45 0%, #ec297b 35%, color-mix(in srgb, var(--primary-color) 70%, #7c3aed) 100%);
+
+  /* Semantic */
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --success: #16a34a;
+  --success-bg: #f0fdf4;
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+
+  /* Layout */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 1px 2px rgba(17,24,39,0.04), 0 4px 12px rgba(17,24,39,0.06);
+  --shadow-elevated: 0 20px 50px rgba(17,24,39,0.25);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Vivid gradient stat cards, tinted by the active theme's primary color */
+.stat-gradient {
+  background: linear-gradient(135deg, var(--primary-color) 0%, color-mix(in srgb, var(--primary-color) 60%, black) 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  border: none;
+}
+.stat-gradient .label { color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 600; margin: 0; }
+.stat-gradient .value { color: #fff; font-size: 26px; font-weight: 700; margin: 10px 0 0 0; font-family: var(--font-display); }
+
+[data-theme='dark'] {
+  --bg-main: #161a24;
+  --bg-secondary: #161a24;
+  --bg-card: #1f2430;
+  --bg-sidebar: #0d1017;
+  --border-color: #2e3444;
+  --text-main: #f3f4f6;
+  --text-secondary: #a1a8b8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  /* Vivid gradient page backdrop — the app shell floats on top of this */
+  background: var(--page-gradient);
+  background-attachment: fixed;
+}
+
+/* The floating "shell" that wraps Sidebar + page content, revealing the
+   gradient backdrop around its edges — this is what gives the app a
+   modern, designed feel instead of a flat full-bleed layout. */
+.app-shell-floating {
+  margin: 18px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  min-height: calc(100vh - 36px);
+}
+
+h1, h2, h3 { font-family: var(--font-display); }
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn-primary, .btn-secondary, .btn-danger, .btn-icon {
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+.btn-primary { background-color: var(--primary-color); color: #fff; padding: 10px 20px; }
+.btn-primary:hover { filter: brightness(0.92); }
+.btn-secondary { background-color: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color); padding: 10px 20px; }
+.btn-secondary:hover { background-color: var(--bg-main); }
+.btn-danger { background-color: var(--danger); color: #fff; padding: 10px 20px; }
+.btn-danger:hover { filter: brightness(0.92); }
+.btn-icon { padding: 6px 10px; border-radius: var(--radius-sm); }
+.btn-primary:disabled, .btn-secondary:disabled, .btn-danger:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ============================================
+   Cards
+   ============================================ */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.card-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); }
+.card-body { padding: 1.5rem; }
+
+/* ============================================
+   Forms
+   ============================================ */
+.form-row { display: flex; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; margin-bottom: 1rem; }
+.form-group label { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
+.form-group input, .form-group select, .form-group textarea {
+  padding: 10px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md);
+  font-size: 14px; font-family: var(--font-body); background-color: var(--bg-card); color: var(--text-main);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: 2px solid var(--primary-color); outline-offset: 1px;
+}
+
+/* ============================================
+   Tables
+   ============================================ */
+.table-container {
+  width: 100%; background-color: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg); overflow: hidden; border-collapse: collapse;
+}
+.table-container table, table.table-container { width: 100%; border-collapse: collapse; }
+.table-container th {
+  text-align: left; padding: 14px 16px; font-size: 11.5px; text-transform: uppercase;
+  letter-spacing: 0.03em; color: var(--text-secondary); background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border-color); font-weight: 700;
+}
+.table-container td { padding: 14px 16px; border-bottom: 1px solid var(--border-color); color: var(--text-main); font-size: 14px; }
+.table-container tr:last-child td { border-bottom: none; }
+.table-container tr:hover td { background-color: var(--bg-main); }
+.text-center { text-align: center; }
+.p-4 { padding: 1.5rem; color: var(--text-secondary); }
+
+/* ============================================
+   Badges
+   ============================================ */
+.badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; text-transform: capitalize; }
+.badge-success { background-color: var(--success-bg); color: #166534; }
+.badge-warning { background-color: var(--warning-bg); color: #92400e; }
+
+html { scroll-behavior: smooth; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.page-content { animation: fadeIn 0.35s ease-out; }

@@ -1,0 +1,130 @@
+/* ============================================
+   APP LAYOUT & STRUCTURE STYLES
+   ============================================ */
+
+/* Main App Container */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-secondary, #f8fafc);
+  transition: background-color 0.3s ease;
+}
+
+/* Main Content Area (Right side of Sidebar) */
+.main-content {
+  flex: 1;
+  margin-left: 260px; /* Default sidebar width */
+  transition: margin-left 0.3s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* When Sidebar is Collapsed */
+.main-content.collapsed {
+  margin-left: 80px; /* Collapsed sidebar width */
+}
+
+/* Page Content Wrapper */
+.page-content {
+  flex: 1;
+  padding: 2rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN (Mobile & Tablet)
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 80px; /* Always collapsed on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+
+  .page-content {
+    padding: 1rem;
+  }
+}
+
+/* ============================================
+   LOADING & ERROR STATES
+   ============================================ */
+
+.loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.25rem;
+  color: var(--text-secondary, #64748b);
+  background-color: var(--bg-secondary, #f8fafc);
+}
+
+.error-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--danger-bg, #fef2f2);
+  color: var(--danger, #ef4444);
+}
+
+.error-screen h2 {
+  color: var(--danger, #ef4444);
+  margin-bottom: 1rem;
+}
+
+.error-screen button {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--danger, #ef4444);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md, 0.5rem);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ============================================
+   UTILITY ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth scrolling for the whole app */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera but allow scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
